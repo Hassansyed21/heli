@@ -16,6 +16,7 @@
   font-family: Anek, "Noto Sans", "Noto Sans Kannada", "Noto Sans Devanagari", "Nirmala UI", system-ui, sans-serif;
 }
 * { box-sizing: border-box; }
+html { scrollbar-gutter: stable; }
 body { margin: 0; background: var(--page); color: var(--ink); font-size: 18px; line-height: 1.5; caret-color: var(--pill-dark); accent-color: var(--go); }
 h1, h2, h3, p, ol, dl, dd, blockquote { margin: 0; padding: 0; }
 button, input, select, textarea { font: inherit; color: inherit; }
