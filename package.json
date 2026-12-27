@@ -1,0 +1,14 @@
+{
+  "name": "heli",
+  "version": "1.0.0",
+  "description": "Say what a medicine did to you in Kannada, Hindi or English. Heli drafts the side-effect report and a pharmacist checks it.",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test",
+    "eval": "node eval/run.js"
+  }
+}

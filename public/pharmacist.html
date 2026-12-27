@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/icon.svg">
+<title>Heli: pharmacist</title>
+<link rel="stylesheet" href="/style.css">
+<header class="bar"><a class="brand" href="/pharmacist">Heli<span>pharmacist</span></a><button type="button" id="refresh" hidden>Refresh</button></header>
+<p class="demo" id="demo" hidden></p>
+<form class="pin" id="pin">
+  <h1>Pharmacist sign in</h1>
+  <label for="code">PIN</label>
+  <input class="one" id="code" type="password" inputmode="numeric" autocomplete="off" required>
+  <button class="go">Open reports</button>
+  <p class="err" id="pinerr" role="alert"></p>
+</form>
+<div class="desk" id="desk" hidden>
+  <nav class="list" id="list" aria-label="Reports"></nav>
+  <main class="sheet" id="sheet"><p class="empty">Choose a report from the list.</p></main>
+</div>
+<script type="module" src="/desk.js"></script>
+</html>

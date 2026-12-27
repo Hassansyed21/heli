@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="/icon.svg">
+<title>Heli: tell us what the medicine did</title>
+<link rel="stylesheet" href="/style.css">
+<header class="bar">
+  <a class="brand" href="/">Heli<span lang="kn">ಹೇಳಿ</span></a>
+  <div class="langs" role="group" aria-label="Language">
+    <button type="button" data-lang="kn" lang="kn">ಕನ್ನಡ</button>
+    <button type="button" data-lang="hi" lang="hi">हिन्दी</button>
+    <button type="button" data-lang="en" lang="en">English</button>
+  </div>
+</header>
+<p class="demo" id="demo" hidden></p>
+<main class="patient">
+  <div class="urgent" id="urgent" role="alert" hidden></div>
+  <div class="progress" id="progress" hidden><p id="count"></p><div class="strip" id="strip" aria-hidden="true"></div></div>
+  <div id="step" aria-live="polite"></div>
+</main>
+<script type="module" src="/app.js"></script>
+</html>
