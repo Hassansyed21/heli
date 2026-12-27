@@ -30,6 +30,17 @@ test('quotes match across case, spacing and punctuation, and in Kannada', () => 
   assert.equal(fields.medicine.value, 'Dolo');
 });
 
+test('a date that belongs to the medicine is not taken as the start of the reaction', () => {
+  const at = (key, said, quote) => key in verify([{ key: 'medicine', value: 'Zerodol', quote: 'Zerodol' }, { key, value: '2026-12-27', quote }], said, '2026-12-28').fields;
+  assert.equal(at('reaction_start', 'ನಿನ್ನೆ ಡೋಲೋ ತೆಗೆದುಕೊಂಡೆ, ಈಗ ತುರಿಕೆ ಇದೆ.', 'ನಿನ್ನೆ'), false);
+  assert.equal(at('medicine_start', 'ನಿನ್ನೆ ಡೋಲೋ ತೆಗೆದುಕೊಂಡೆ, ಈಗ ತುರಿಕೆ ಇದೆ.', 'ನಿನ್ನೆ'), true);
+  assert.equal(at('reaction_start', 'कल क्रोसिन ली थी, अब खुजली है।', 'कल'), false);
+  assert.equal(at('reaction_start', 'Started Zerodol yesterday and my face is red.', 'yesterday'), false);
+  assert.equal(at('reaction_start', 'I took Zerodol. I vomited yesterday.', 'yesterday'), true);
+  assert.equal(at('medicine_start', 'I take Zerodol daily. The rash came yesterday.', 'yesterday'), false);
+  assert.equal(at('reaction_start', 'After Zerodol he vomited yesterday, he is fine now.', 'he vomited yesterday'), true);
+});
+
 test('impossible values are refused', () => {
   assert.equal(clean('age', '450', TODAY), null);
   assert.equal(clean('reaction_start', '2026-12-29', TODAY), null); // tomorrow
