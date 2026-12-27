@@ -4,10 +4,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="/icon.svg">
 <title>Heli: pharmacist</title>
+<meta name="theme-color" content="#0a4b45">
 <link rel="stylesheet" href="/style.css">
-<header class="bar"><a class="brand" href="/pharmacist">Heli<span>pharmacist</span></a><button type="button" id="refresh" hidden>Refresh</button></header>
+<body class="staff">
 <p class="demo" id="demo" hidden></p>
-<form class="pin" id="pin">
+<div class="band"><header class="bar"><a class="brand" href="/pharmacist">Heli<span>pharmacist</span></a><button type="button" id="refresh" hidden>Refresh</button></header></div>
+<form class="pin card" id="pin">
   <h1>Pharmacist sign in</h1>
   <label for="code">PIN</label>
   <input class="one" id="code" type="password" inputmode="numeric" autocomplete="off" required>
@@ -15,7 +17,7 @@
   <p class="err" id="pinerr" role="alert"></p>
 </form>
 <div class="desk" id="desk" hidden>
-  <nav class="list" id="list" aria-label="Reports"></nav>
+  <nav class="side" aria-label="Reports"><h1 id="todo"></h1><div class="list" id="list"></div></nav>
   <main class="sheet" id="sheet"><p class="empty">Choose a report from the list.</p></main>
 </div>
 <script type="module" src="/desk.js"></script>

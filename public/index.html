@@ -2,23 +2,47 @@
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#0a4b45">
+<meta name="description" content="Say what a medicine did to you, in Kannada, Hindi or English. Heli drafts the side effect report and a pharmacist checks it.">
 <link rel="icon" href="/icon.svg">
 <title>Heli: tell us what the medicine did</title>
 <link rel="stylesheet" href="/style.css">
-<header class="bar">
-  <a class="brand" href="/">Heli<span lang="kn">ಹೇಳಿ</span></a>
-  <div class="langs" role="group" aria-label="Language">
-    <button type="button" data-lang="kn" lang="kn">ಕನ್ನಡ</button>
-    <button type="button" data-lang="hi" lang="hi">हिन्दी</button>
-    <button type="button" data-lang="en" lang="en">English</button>
-  </div>
-</header>
+<body class="home">
 <p class="demo" id="demo" hidden></p>
+<div class="shell">
+<div class="band">
+  <header class="bar">
+    <a class="brand" href="/">Heli<span lang="kn">ಹೇಳಿ</span></a>
+    <div class="langs" role="group" aria-label="Language">
+      <button type="button" data-lang="kn" lang="kn">ಕನ್ನಡ</button>
+      <button type="button" data-lang="hi" lang="hi">हिन्दी</button>
+      <button type="button" data-lang="en" lang="en">English</button>
+    </div>
+  </header>
+  <div class="hero"><h1 id="title"></h1><p class="lead" id="lead"></p>
+  <svg class="blister" viewBox="-6 -6 680 300" aria-hidden="true">
+    <defs>
+      <linearGradient id="foil" x1="0" y1="0" x2="1" y2=".55"><stop offset="0" stop-color="#f7faf9"/><stop offset=".22" stop-color="#cbd8d5"/><stop offset=".4" stop-color="#eff5f3"/><stop offset=".62" stop-color="#b9c8c5"/><stop offset=".8" stop-color="#e6eeec"/><stop offset="1" stop-color="#c3d1ce"/></linearGradient>
+      <pattern id="grain" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0h6M0 0v6" stroke="#0f2b29" stroke-opacity=".07"/></pattern>
+      <linearGradient id="dark" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9501f"/><stop offset=".35" stop-color="#a8360f"/><stop offset="1" stop-color="#7a2407"/></linearGradient>
+      <linearGradient id="light" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff9c78"/><stop offset=".35" stop-color="#f0693f"/><stop offset="1" stop-color="#c94a22"/></linearGradient>
+      <g id="pill"><path d="M50 0H21a21 21 0 0 0 0 42h29z" fill="url(#dark)"/><path d="M46 0h31a21 21 0 0 1 0 42H46z" fill="url(#light)"/><path d="M46 0v42" stroke="#7a2407" stroke-opacity=".5" stroke-width="1.5"/><path d="M18 9h62" stroke="#fff" stroke-opacity=".5" stroke-width="5" stroke-linecap="round"/></g>
+      <symbol id="full" overflow="visible"><rect x="1" y="3" width="110" height="60" rx="30" fill="#0f2b29" fill-opacity=".22"/><rect width="112" height="60" rx="30" fill="#fff" fill-opacity=".55"/><use href="#pill" x="7" y="9"/><rect x=".75" y=".75" width="110.500" height="58.500" rx="29.250" fill="none" stroke="#fff" stroke-opacity=".9" stroke-width="1.500"/><path d="M24 7h58" stroke="#fff" stroke-opacity=".75" stroke-width="3" stroke-linecap="round"/></symbol>
+      <symbol id="out" overflow="visible"><path d="M30 1 52 4 80 0 98 9 111 27 104 46 86 60 60 56 34 61 12 51 1 32 8 12z" fill="#08403a"/><path d="M30 1 52 4 44 15zM80 0 98 9 84 17zM111 27 104 46 95 33zM60 56 34 61 46 47zM1 32 8 12 19 24z" fill="#f2f7f5"/><path d="M52 4 44 15M98 9 84 17M104 46 95 33M34 61 46 47M8 12 19 24" stroke="#9db0ac" stroke-width="1"/></symbol>
+    </defs>
+    <g transform="rotate(-4 320 116)"><rect x="4" y="9" width="640" height="218" rx="22" fill="#04211e" fill-opacity=".35"/><rect width="640" height="218" rx="22" fill="url(#foil)"/><rect width="640" height="218" rx="22" fill="url(#grain)"/><g font-size="13" font-weight="700" fill="#0b5c54" fill-opacity=".55"><text x="26" y="120"><tspan>Heli</tspan><tspan dx="14">ಹೇಳಿ</tspan><tspan dx="14">हेली</tspan></text><text x="186" y="120"><tspan>Heli</tspan><tspan dx="14">ಹೇಳಿ</tspan><tspan dx="14">हेली</tspan></text><text x="346" y="120"><tspan>Heli</tspan><tspan dx="14">ಹೇಳಿ</tspan><tspan dx="14">हेली</tspan></text><text x="506" y="120"><tspan>Heli</tspan><tspan dx="14">ಹೇಳಿ</tspan><tspan dx="14">हेली</tspan></text></g><use href="#out" x="24" y="24"/><use href="#out" x="144" y="24"/><use href="#full" x="264" y="24"/><use href="#full" x="384" y="24"/><use href="#full" x="504" y="24"/><use href="#out" x="24" y="122"/><use href="#full" x="144" y="122"/><use href="#full" x="264" y="122"/><use href="#full" x="384" y="122"/><use href="#full" x="504" y="122"/><rect x=".5" y=".5" width="639" height="217" rx="21.500" fill="none" stroke="#fff" stroke-opacity=".7"/></g>
+    <use href="#pill" transform="translate(92 236) rotate(14)"/>
+  </svg>
+  </div>
+  <div class="progress" id="progress" hidden><div class="strip" id="strip" aria-hidden="true"></div><p id="count"></p></div>
+</div>
 <main class="patient">
   <div class="urgent" id="urgent" role="alert" hidden></div>
-  <div class="progress" id="progress" hidden><p id="count"></p><div class="strip" id="strip" aria-hidden="true"></div></div>
-  <div id="step" aria-live="polite"></div>
+  <div class="card reading" id="reading" role="status" hidden></div>
+  <div class="card" id="step" aria-live="polite"></div>
+  <section class="heard" id="heard" hidden></section>
 </main>
+<ol class="how" id="how"></ol>
+</div>
 <script type="module" src="/app.js"></script>
 </html>

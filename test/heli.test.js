@@ -131,6 +131,7 @@ test('from the patient’s words to a checked report', async t => {
   const asked = [];
   const { id, token } = r;
   assert.equal((await a.post(`/api/reports/${id}/send`, { token })).error, 'A few questions are still open.');
+  assert.ok(r.answers.every(a => a.answer) && r.heard.quotes.every(q => r.heard.text.includes(q)), 'what is read back is what the patient said');
   while (r.question) {
     asked.push(r.question.key);
     r = await a.post(`/api/reports/${id}/answer`, { token, key: r.question.key, ...(answers[r.question.key] ? { value: answers[r.question.key] } : { skip: true }) });
