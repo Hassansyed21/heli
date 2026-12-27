@@ -113,7 +113,7 @@ textarea:focus, .one:focus { border-color: var(--go); outline: 0; box-shadow: 0 
 
 .urgent.small { align-items: center; padding: 12px var(--s3); gap: 12px; }
 .urgent.small > div { flex: 1; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-.urgent.small p { display: none; } .urgent.small strong { font-size: 17px; margin: 0; } .urgent.small i svg { width: 26px; height: 26px; }
+.urgent.small p { display: none; } .urgent.small strong { font-size: 16px; line-height: 1.35; margin: 0; text-wrap: balance; } .urgent.small i svg { width: 26px; height: 26px; }
 .urgent.small a { flex: none; margin: 0; padding: var(--s1) var(--s3); font-size: 17px; }
 
 /* The report as a blister strip: a pill is pressed out for each answer. */
@@ -212,6 +212,7 @@ td input, td select, .row input, .row select { width: 100%; min-height: 44px; pa
 :is(td, .row) :is(input, select):hover { border-color: var(--ink-3); }
 :is(td, .row) :is(input, select):focus { border-color: var(--go); outline: 0; box-shadow: 0 0 0 4px var(--go-tint); }
 :is(td, .row) :is(input, select):disabled { background: none; border-color: transparent; opacity: 1; color: var(--ink); appearance: none; }
+tbody tr:is(:hover, :focus-within) th { color: var(--pill-dark); }
 tr.need th { color: var(--warn); font-weight: 700; }
 tr.need :is(input, select) { border-color: var(--warn); background: var(--warn-tint); }
 .score { display: inline-block; padding: var(--s1) var(--s3); background: var(--go-tint); border-radius: 99px; font-weight: 700; }
