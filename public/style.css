@@ -152,7 +152,7 @@ textarea:focus, .one:focus { border-color: var(--go); outline: 0; box-shadow: 0 
   .hero h1 { font-size: 60px; line-height: 1.04; letter-spacing: -.02em; }
   .hero h1:lang(kn), .hero h1:lang(hi) { font-size: 48px; line-height: 1.28; }
   .hero .lead { font-size: 22px; margin-top: var(--s3); }
-  .blister { display: block; width: 100%; margin: var(--s4) 0 -44px; }
+  .blister { display: block; width: 100%; margin: var(--s6) 0 -34px; overflow: visible; }
   .home .patient { grid-area: 1 / 4 / 3 / 5; width: 100%; max-width: none; margin: 112px 0 0; padding: 0 0 var(--s5); }
   .home .card { padding: var(--s5); }
   .how { grid-area: 2 / 2 / 3 / 3; max-width: none; margin: 0; padding: 72px 0 var(--s5); }
