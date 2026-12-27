@@ -49,7 +49,7 @@ function draw(message = '') {
   const rows = sec => meta.fields.filter(f => f.section === sec).map(f => {
     const v = r.fields[f.key], input = control(f, v?.value ?? '');
     input.disabled = closed; input.setAttribute('aria-label', f.label);
-    const from = v?.by === 'pharmacist' ? 'Entered by pharmacist' : v?.quote && v.quote !== v.value ? `“${v.quote}”` : v ? 'Patient’s own answer' : r.unknown.includes(f.key) ? 'Patient didn’t know' : '';
+    const from = v?.by === 'pharmacist' ? 'Entered by pharmacist' : v?.quote && (v.by === 'draft' || v.quote !== v.value) ? `“${v.quote}”` : v ? 'Patient’s own answer' : r.unknown.includes(f.key) ? 'Patient didn’t know' : '';
     return el('tr', { className: f.required && !v ? 'need' : '' }, el('th', { scope: 'row', textContent: f.label + (f.required ? ' *' : '') }), el('td', {}, input), el('td', { className: 'quote', textContent: from }));
   });
   const nar = meta.naranjo.map((n, i) => el('fieldset', {}, el('legend', { textContent: `${i + 1}. ${n.q}` }),

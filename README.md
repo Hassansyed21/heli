@@ -49,7 +49,7 @@ Or, in the Cloudflare dashboard: **Workers & Pages**, **Create application**, th
 ## Test it
 
 ```
-npm test        # 14 tests: the quote check, danger signs, privacy, the whole flow
+npm test        # 15 tests: the quote check, danger signs, privacy, the whole flow
 npm run eval    # 24 made-up statements, 8 in each language
 ```
 
