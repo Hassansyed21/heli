@@ -74,6 +74,9 @@ test('a model reached another way goes through the same quote check, and a refus
   const good = await extract('took Dolo', { today: TODAY, cfg: { ask } });
   assert.deepEqual([good.mode, good.fields.medicine.value, good.fields.dose, good.rejected.length], ['model', 'Dolo', undefined, 1]);
   const err = console.error; console.error = () => {};
+  let seen;
+  const short = await extract('ಜ್ವರ', { today: TODAY, asked: 'reason', cfg: { ask: async m => { seen = m[1].content; return '{"fields":[{"key":"reason","value":"fever","quote":"ಜ್ವರ"}]}'; } } });
+  assert.match(seen, /"question":\{"key":"reason"/); assert.equal(short.fields.reason.value, 'fever');
   const full = await extract('took Dolo', { today: TODAY, cfg: { ask: async () => { throw new Error('daily limit reached'); } } });
   console.error = err;
   assert.equal(full.mode, 'fallback');

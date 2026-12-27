@@ -173,7 +173,7 @@ function draw() {
   document.querySelectorAll('[data-lang]').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === lang));
   document.querySelector('.langs').hidden = !!report; // the questions arrive in the language chosen at the start
   $('step').replaceChildren(...(!report ? first() : !open ? sent() : editing ? question(editing) : report.question ? question(report.question) : last()));
-  $('progress').hidden = !open;
+  $('progress').hidden = !report;
   $('heard').hidden = !open || !(editing || report.question);
   if (report) {
     $('strip').replaceChildren(...report.steps.map(s => el('i', { className: s.state + (before[s.key] !== s.state && s.state === 'filled' ? ' new' : '') })));

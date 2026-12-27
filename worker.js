@@ -32,7 +32,7 @@ export class Desk extends DurableObject {
     };
     this.api = createApi({
       store: this.store, pin: DEMO_PIN,
-      extractor: (text, { today }) => extract(text, { today, cfg: { ask: messages => this.ask(messages) } }),
+      extractor: (text, o) => extract(text, { ...o, cfg: { ask: messages => this.ask(messages) } }),
     });
   }
 
