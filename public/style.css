@@ -111,6 +111,11 @@ textarea:focus, .one:focus { border-color: var(--go); outline: 0; box-shadow: 0 
 .urgent a { display: inline-flex; align-items: center; gap: var(--s2); min-height: 48px; margin-top: 12px; padding: var(--s1) var(--s4) var(--s1) var(--s3); border-radius: var(--r2); background: var(--warn); color: #fff; font-weight: 750; font-size: 19px; text-decoration: none; }
 .urgent a:hover { background: #7d1414; } .urgent a svg { width: 22px; height: 22px; }
 
+.urgent.small { align-items: center; padding: 12px var(--s3); gap: 12px; }
+.urgent.small > div { flex: 1; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.urgent.small p { display: none; } .urgent.small strong { font-size: 17px; margin: 0; } .urgent.small i svg { width: 26px; height: 26px; }
+.urgent.small a { flex: none; margin: 0; padding: var(--s1) var(--s3); font-size: 17px; }
+
 /* The report as a blister strip: a pill is pressed out for each answer. */
 .asking .progress { max-width: 640px; margin: 0 auto; padding: var(--s2) var(--s3) 72px; }
 .asking .patient { margin-top: -56px; }
@@ -155,7 +160,7 @@ textarea:focus, .one:focus { border-color: var(--go); outline: 0; box-shadow: 0 
   .blister { display: block; width: 100%; margin: var(--s6) 0 -34px; overflow: visible; }
   .home .patient { grid-area: 1 / 4 / 3 / 5; width: 100%; max-width: none; margin: 112px 0 0; padding: 0 0 var(--s5); }
   .home .card { padding: var(--s5); }
-  .how { grid-area: 2 / 2 / 3 / 3; max-width: none; margin: 0; padding: 72px 0 var(--s5); }
+  .how { grid-area: 2 / 2 / 3 / 3; max-width: none; margin: 0; padding: 88px 0 var(--s5); }
   .asking .card { padding: var(--s5); }
 }
 

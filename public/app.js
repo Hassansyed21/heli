@@ -41,7 +41,7 @@ const T = {
 };
 const SPEECH = { en: 'en-IN', hi: 'hi-IN', kn: 'kn-IN' };
 const $ = id => document.getElementById(id);
-let lang = 'en', report = null, token = '', typed = '', agreed = false, listening = null, demo = false, editing = null, before = {};
+let lang = 'en', report = null, token = '', typed = '', agreed = false, listening = null, demo = false, editing = null, before = {}, warned = false;
 try { lang = localStorage.getItem('heli-lang') || (navigator.language || 'en').slice(0, 2); } catch { /* private mode */ }
 if (!T[lang]) lang = 'en';
 const t = k => T[lang][k];
@@ -180,6 +180,8 @@ function draw() {
     before = Object.fromEntries(report.steps.map(s => [s.key, s.state]));
     $('count').textContent = `${report.steps.filter(s => s.state === 'filled').length} / ${report.steps.length} ${t('filled')}`;
     $('heard').replaceChildren(el('h2', { textContent: t('heard') }), el('p', {}, ...marked(report.heard.text, report.heard.quotes)));
+    // Full size the first time. After that it stays in view but leaves room for the question.
+    $('urgent').classList.toggle('small', warned && open); warned ||= report.urgent.length > 0;
     $('urgent').hidden = !report.urgent.length;
     $('urgent').replaceChildren(el('i', { innerHTML: WARN }), el('div', {}, el('strong', { textContent: t('urgent') }), el('p', { textContent: t('call') }), el('a', { href: 'tel:108', innerHTML: PHONE }, el('span', { textContent: t('callNow') }))));
     scrollTo(0, 0);
