@@ -42,6 +42,7 @@ svg { display: block; }
 .quiet { display: block; width: 100%; min-height: 48px; margin-top: var(--s2); background: none; border: 0; border-radius: var(--r2); color: var(--ink-2); font-weight: 600; }
 .quiet:hover { background: var(--page); color: var(--ink); }
 .err { color: var(--warn); font-weight: 600; }
+.err.ok { color: var(--go); }
 .err:not(:empty) { margin: var(--s2) 0; }
 
 /* ---------- Patient ---------- */

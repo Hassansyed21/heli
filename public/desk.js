@@ -51,7 +51,10 @@ function control(f, value) {
   s.value = value; return s;
 }
 
-async function open(id) { current = await call('/' + id); draw(); await list(); }
+async function open(id) {
+  current = await call('/' + id); draw(); await list();
+  if (innerWidth <= 860) $('sheet').scrollIntoView(); // on a phone the report opens under the list
+}
 
 
 function draw(message = '') {
@@ -107,9 +110,9 @@ async function save(done) {
   const fields = Object.fromEntries(meta.fields.map(f => [f.key, document.querySelector(`#sheet [name=${f.key}]`).value]));
   try {
     current = await call('/' + current.id, { name: sessionName, fields, notes: $('notes').value, causality: $('who').value, naranjo: answers(), done });
-    draw(done ? '' : 'Saved.'); await list();
+    draw(done ? '' : 'Saved.'); $('saveerr').classList.toggle('ok', !done); await list();
     if (done) scrollTo(0, 0);
-  } catch (e) { $('saveerr').textContent = e.message; }
+  } catch (e) { $('saveerr').classList.remove('ok'); $('saveerr').textContent = e.message; }
 }
 
 $('pin').onsubmit = async e => {
